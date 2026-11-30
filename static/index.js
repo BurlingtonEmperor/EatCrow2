@@ -1154,6 +1154,10 @@ document.getElementById("open-broadcaster").onclick = function () {
   document.getElementById("broadcaster-window").style.display = "block";
 }
 
+document.getElementById("load-saved-graph-data").onclick = function () {
+  loadSavedGraphData();
+}
+
 // manual command console
 const manualCommandConsole = document.getElementById("manual-command-console");
 
