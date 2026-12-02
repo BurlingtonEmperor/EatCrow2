@@ -1,5 +1,4 @@
 # EatCrow2
-[![License: MIT](https://shields.io)](LICENSE)
 
 EatCrow2 is a SCADA-based autoclave control platform developed for the Raider Aerospace Society. It combines a C++ and Python serial backend with an interactive web dashboard for real-time telemetry, tri-mode operation, and automated curing macros.
 
@@ -55,20 +54,15 @@ EatCrow2 is a SCADA-based autoclave control platform developed for the Raider Ae
 
 ### Installation
 
-```bash
-git clone https://github.com/BurlingtonEmperor/EatCrow2.git
-cd EatCrow2
-```
-
-Follow the setup instructions for the platform-specific C++ and Python components once available.
+1. Download the latest stable release (ZIP file).
+2. Unzip the ZIP file to a directory and run RUNME.bat (1 - 3 times).
+3. Then click EatCrow2.exe.
 
 ## Usage
 
 1. Connect the control computer to the autoclave or serial interface.
-2. Configure the serial connection and device parameters.
-3. Start the backend services.
-4. Open the web dashboard in a browser.
-5. Select an operating mode and initiate a curing macro.
+2. Configure the serial connection and device parameters (if needed).
+3. Run EatCrow2.exe.
 
 ## Repository Languages
 
@@ -106,4 +100,4 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Acknowledgments
 
-Developed for the **Raider Aerospace Society**.
+Developed for **Raider Aerospace Society**'s **PigeonWorks** division.
