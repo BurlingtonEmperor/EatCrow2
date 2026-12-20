@@ -489,7 +489,7 @@ const legendEl = document.getElementById('legend');
 SERIES_CONFIG.forEach((cfg, idx) => {
   const item = document.createElement('div');
   item.className = 'legend-item';
-  const sideTag = cfg.axis === 'right' ? 'L' : 'R';
+  const sideTag = cfg.axis === 'right' ? 'R' : 'L';
   item.innerHTML = `<span class="swatch" style="background:${cfg.color}"></span><span>${cfg.name} (${sideTag})</span>`;
   item.addEventListener('click', () => {
     graph.seriesConfig[idx].visible = !graph.seriesConfig[idx].visible;
