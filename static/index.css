@@ -287,6 +287,16 @@ textarea {
   overflow-y: auto;
 }
 
+#alt-autoclave-plot {
+  display: none;
+  width: 700px;
+  height: 400px;
+  margin: auto;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+}
+
 /* Classes */
 .warning {
   border: 1px solid red;

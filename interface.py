@@ -49,6 +49,8 @@ current_baud_rate = 9600
 current_board_port = "COM3"
 arduino_board = ""
 
+reading_graph_data = None
+
 URL = "http://127.0.0.1:5000"
 app = Flask(__name__)
 # board = "";
@@ -169,6 +171,10 @@ check_for_decoded = False
 @app.route('/')
 def index():
   return render_template("index.html")
+
+@app.route('/fancy_graph')
+def fancy_graph():
+  return render_template("fancygraph.html")
 
 @app.route('/boards')
 def boards():
@@ -487,6 +493,21 @@ def read_file_bm():
   with open(clean_path, "r", encoding="utf-8") as file:
     content = file.read()
     return content
+
+@app.route('/upload_graph_data', methods=['POST'])
+def upload_graph_data():
+  global reading_graph_data
+
+  signal_to_read = request.get_json()
+  reading_graph_data_signal = signal_to_read.get("reading_graph_data")
+  reading_graph_data = reading_graph_data_signal
+
+  return "Data uploaded for advanced graph usage."
+
+@app.route('/read_graph_data')
+def read_graph_data():
+  global reading_graph_data
+  return jsonify({"reading_graph_data": reading_graph_data})
 
 def open_browser():
   checkWhichPlatform()

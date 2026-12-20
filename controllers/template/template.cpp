@@ -15,8 +15,6 @@ int convertCharToInt (char& char_to_convert) {
   if (char_to_convert == 'o') return 11;
   if (char_to_convert == 'p') return 12; // changing pressure
   if (char_to_convert == 'k') return 12;
-  if (char_to_convert == '>') return 13; // change tune value
-  if (char_to_convert == '<') return 14; // read file (WIP)
   return 0; // default
 }
 

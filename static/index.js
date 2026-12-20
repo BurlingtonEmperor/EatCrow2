@@ -1158,6 +1158,23 @@ document.getElementById("load-saved-graph-data").onclick = function () {
   loadSavedGraphData();
 }
 
+let which_plot_for_autoclave = 0;
+const altAutoclavePlot = document.getElementById("alt-autoclave-plot");
+document.getElementById("switch-alt-graph-plot").onclick = function () {
+  switch (which_plot_for_autoclave) {
+    case 0:
+      which_plot_for_autoclave = 1;
+      autoclavePlot.style.display = "none";
+      altAutoclavePlot.style.display = "block";
+      break;
+    case 1:
+      which_plot_for_autoclave = 0;
+      autoclavePlot.style.display = "block";
+      altAutoclavePlot.style.display = "none";
+      break;
+  }
+}
+
 // manual command console
 const manualCommandConsole = document.getElementById("manual-command-console");
 
@@ -3244,3 +3261,24 @@ setTimeout(function () {
     time_values.splice(5);
   }
 }, 12000);
+
+setInterval(function () {
+  if (temp_values.length > 0 && temp2_values.length > 0 && pressure_values.length > 0) {
+    fetch ("/upload_graph_data", {
+      method : "POST",
+      headers : {
+        "Content-Type" : "application/json"
+      },
+      body : JSON.stringify({
+        reading_graph_data : JSON.stringify([Date.now(), temp_values[temp_values.length - 1], temp2_values[temp2_values.length - 1], pressure_values[pressure_values.length - 1]])
+      })
+    })
+    .then(response => response.text())
+    .then(data => {
+      console.log(data)
+    })
+    .catch(error => {
+      console.error(error);
+    });
+  }
+}, 1000);

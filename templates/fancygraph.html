@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    
+    <title>Advanced Graph View</title>
+
+    <link href="{{ url_for('static', filename='/fancy_graph/index.css')}}" rel="stylesheet"/>
+    <link href="{{ url_for('static', filename='./jetscroll.css')}}" rel="stylesheet"/>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button id="resumeBtn" disabled>Resume Live</button>
+      <span class="badge" id="statusBadge">LIVE</span>
+      <span class="badge" id="statsBadge">Points: 0 | Window: 600</span>
+      <span style="font-size: 13px; color: #8b949e;">Drag or scroll horizontally to pan • Shift+Scroll to zoom</span>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div id="canvas-container">
+      <canvas id="chart"></canvas>
+    </div>
+
+    <script src="{{ url_for('static', filename='/fancy_graph/index.js')}}"></script>
+  </body>
+</html>

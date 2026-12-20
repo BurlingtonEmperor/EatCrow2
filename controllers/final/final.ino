@@ -96,11 +96,6 @@ int convertCharToInt (char& char_to_convert) {
   if (char_to_convert == 'o') return 11;
   if (char_to_convert == 'p') return 12; // changing pressure
   if (char_to_convert == 'k') return 12;
-  if (char_to_convert == '>') return 13; // change tune value
-  if (char_to_convert == '<') return 14; // set board macro address
-  if (char_to_convert == ']') return 15; // get all board macros
-  if (char_to_convert == '[') return 16; // get free EEPROM
-  if (char_to_convert == '}') return 17; // set board macro
   return 0; // default
 }
 
